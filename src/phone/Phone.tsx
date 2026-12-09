@@ -20,9 +20,9 @@ export function Phone() {
   return (
     <PhoneFrame>
       <motion.div
-        className="flex h-full flex-col bg-paper"
+        className={`flex h-full flex-col ${lowkey ? '' : 'home-ui'}`}
         initial={false}
-        animate={{ backgroundColor: lowkey ? '#14180F' : '#E7E3D7' }}
+        animate={{ backgroundColor: lowkey ? '#14180F' : '#121417' }}
         transition={{ duration: lowkey ? 0.45 : 0, ease }}
       >
         <StatusBar now={store.now} lowkey={lowkey} />

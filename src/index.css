@@ -19,6 +19,10 @@
   --color-graphite: #4a4840;
   --color-bezel: #4a4840;
   --color-lcd-select: #e2ecd3;
+  --color-home: #121417;
+  --color-home-text: #e7e3d7;
+  --color-home-muted: #a39e92;
+  --color-home-card: #1e2126;
 }
 
 html,
@@ -51,6 +55,11 @@ body {
   outline: none;
   background: #e2ecd3;
   color: #14180f;
+}
+
+.home-ui input,
+.home-ui textarea {
+  caret-color: #e7e3d7;
 }
 
 .lcd-ui input:focus-visible,

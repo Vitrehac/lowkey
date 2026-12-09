@@ -10,10 +10,10 @@ export function phoneTone(lowkey: boolean) {
     }
   }
   return {
-    text: 'text-ink',
-    muted: 'text-ink',
-    line: 'border-hairline',
-    solid: 'bg-ink text-paper',
+    text: 'text-home-text',
+    muted: 'text-home-muted',
+    line: 'border-home-muted',
+    solid: 'bg-home-text text-home',
   }
 }
 

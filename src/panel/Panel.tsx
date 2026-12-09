@@ -65,7 +65,7 @@ export function Panel() {
             <p className="tabular-nums">{formatCountdown(remainingMs(session.endAt, now))}</p>
           )}
         </div>
-        <p className="mt-2 text-warning">Hold for 5 seconds to end the session.</p>
+        {running && <p className="mt-2 text-warning">Hold for 5 seconds to end the session.</p>}
         <HistoryList />
         <div className="mt-4">
           {confirming ? (

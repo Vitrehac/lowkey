@@ -40,7 +40,7 @@ export function EmergencyHold({ onComplete }: { onComplete: () => void }) {
   return (
     <button
       type="button"
-      className="mt-5 flex w-full touch-none items-center gap-3 border border-ph-faint px-3 py-3 text-left text-sm text-ph"
+      className="flex w-full touch-none items-center gap-3 border border-ph-faint px-3 py-3 text-left text-sm text-ph"
       onPointerDown={(event) => {
         if (event.button !== 0) return
         begin()

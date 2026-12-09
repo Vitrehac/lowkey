@@ -23,7 +23,7 @@ export function LowkeyHome({
         <p className="font-pixel text-2xl leading-[1.1] tabular-nums">{formatClock(now, true)}</p>
         <p className="mt-2 font-pixel text-2xl leading-[1.1] tabular-nums">{formatCountdown(left)}</p>
       </div>
-      <div className="scroll-quiet mt-4 min-h-0 flex-1 overflow-y-auto px-4 pb-3">
+      <div className="scroll-quiet mt-4 min-h-0 flex-1 overflow-y-auto px-4 pb-2">
         <ul className="flex flex-col gap-2">
           {session.allowed.map((id) => (
             <MenuRow key={id} id={id} onOpen={onOpen} />
@@ -50,6 +50,8 @@ export function LowkeyHome({
             </ul>
           </div>
         )}
+      </div>
+      <div className="shrink-0 px-4 pt-2 pb-3">
         <EmergencyHold onComplete={onEmergency} />
       </div>
     </div>
