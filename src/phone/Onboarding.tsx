@@ -1,7 +1,5 @@
 import { useState } from 'react'
 
-const HOME_PHOTO = '/iphone-home.png'
-
 const STEPS = [
   { title: 'lowkey', body: 'A basic phone, for a set time.', action: 'Next' },
   { title: '', body: 'Calls, messages, and maps stay.', action: 'Next' },
@@ -19,15 +17,8 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
   const last = step === STEPS.length - 1
 
   return (
-    <div className="relative flex min-h-0 flex-1 flex-col">
-      <img
-        src={HOME_PHOTO}
-        alt=""
-        draggable={false}
-        className="pointer-events-none absolute inset-x-0 -top-11 bottom-0 h-[calc(100%+2.75rem)] w-full object-cover object-center opacity-90 select-none"
-        aria-hidden="true"
-      />
-      <div className="pointer-events-none absolute inset-x-0 -top-11 bottom-0 bg-black/50" aria-hidden="true" />
+    <div className="ios-wallpaper relative flex min-h-0 flex-1 flex-col">
+      <div className="pointer-events-none absolute inset-0 bg-black/45" aria-hidden="true" />
 
       <div className="relative z-10 flex h-full flex-col justify-between px-6 pt-4 pb-10 text-white">
         <div>
