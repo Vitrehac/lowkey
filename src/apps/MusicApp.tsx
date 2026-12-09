@@ -38,7 +38,7 @@ export function MusicApp({ lowkey, onBack }: { lowkey: boolean; onBack: () => vo
     <AppBody lowkey={lowkey}>
       <AppHeader title="Music" lowkey={lowkey} onBack={onBack} />
       <div className="px-4 pt-4">
-        <p className="font-serif text-2xl">{track.title}</p>
+        <p className="text-2xl">{track.title}</p>
         <p className={`mt-1 text-sm ${tone.muted}`}>{track.artist}</p>
         <div className={`mt-4 h-1 ${lowkey ? 'bg-ph-faint' : 'bg-sage-deep'}`}>
           <div className={`h-full ${lowkey ? 'bg-ph' : 'bg-paper'}`} style={{ width: `${ratio * 100}%` }} />

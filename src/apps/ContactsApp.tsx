@@ -25,7 +25,7 @@ export function ContactsApp({ lowkey, onBack }: { lowkey: boolean; onBack: () =>
       />
       {person ? (
         <div className="px-4 pt-6">
-          <p className="font-serif text-3xl">{person.name}</p>
+          <p className="text-2xl">{person.name}</p>
           <p className="mt-2 text-sm">{person.number}</p>
           <p className={`mt-1 text-sm ${tone.muted}`}>{person.note}</p>
           <div className="mt-6 flex gap-2">

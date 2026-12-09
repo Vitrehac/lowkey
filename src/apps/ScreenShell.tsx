@@ -10,10 +10,10 @@ export function phoneTone(lowkey: boolean) {
     }
   }
   return {
-    text: 'text-paper',
-    muted: 'text-hairline',
-    line: 'border-sage-deep',
-    solid: 'bg-paper text-ink',
+    text: 'text-ink',
+    muted: 'text-ink',
+    line: 'border-hairline',
+    solid: 'bg-ink text-paper',
   }
 }
 
@@ -32,7 +32,7 @@ export function AppHeader({
       <button type="button" onClick={onBack} className={`text-sm ${tone.muted}`}>
         Back
       </button>
-      <h2 className={lowkey ? 'font-pixel text-[15px]' : 'font-serif text-xl'}>{title}</h2>
+      <h2 className={lowkey ? 'font-pixel text-base leading-[1.3]' : 'text-sm font-medium'}>{title}</h2>
     </div>
   )
 }

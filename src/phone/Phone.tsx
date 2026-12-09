@@ -15,25 +15,26 @@ export function Phone() {
   const store = useLowkey()
   const reduce = useReducedMotion()
   const lowkey = store.session !== null
-  const duration = reduce ? 0 : 0.4
+  const ease = [0, 0, 0.2, 1] as const
 
   return (
     <PhoneFrame>
       <motion.div
-        className="flex h-full flex-col"
+        className="flex h-full flex-col bg-paper"
         initial={false}
-        animate={{ backgroundColor: lowkey ? '#101610' : '#1C1916' }}
-        transition={{ duration }}
+        animate={{ backgroundColor: lowkey ? '#14180F' : '#E7E3D7' }}
+        transition={{ duration: lowkey ? 0.45 : 0, ease }}
       >
         <StatusBar now={store.now} lowkey={lowkey} />
-        <AnimatePresence mode="wait" initial={false}>
+        <div className="relative min-h-0 flex-1">
+        <AnimatePresence initial={false}>
           <motion.div
             key={lowkey ? 'lowkey' : 'day'}
-            className="flex min-h-0 flex-1 flex-col"
-            initial={reduce ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={reduce ? { opacity: 1 } : { opacity: 0 }}
-            transition={{ duration: reduce ? 0 : 0.35 }}
+            className={`absolute inset-0 flex flex-col ${lowkey ? 'lcd-ui' : ''}`}
+            initial={lowkey ? { opacity: 0, y: reduce ? 0 : 8 } : { opacity: 0 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: lowkey ? 0.45 : 0, ease }}
           >
             {lowkey && store.session ? (
               <LowkeyStack />
@@ -42,6 +43,7 @@ export function Phone() {
             )}
           </motion.div>
         </AnimatePresence>
+        </div>
       </motion.div>
     </PhoneFrame>
   )

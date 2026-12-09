@@ -9,8 +9,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@fontsource/figtree": "^5.2.10",
-    "@fontsource/silkscreen": "^5.2.8",
+    "@fontsource/pixelify-sans": "^5.3.1",
+    "@fontsource/schibsted-grotesk": "^5.3.1",
     "@fontsource/source-serif-4": "^5.2.9",
     "framer-motion": "^12.23.24",
     "lucide-react": "^0.555.0",

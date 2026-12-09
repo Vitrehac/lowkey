@@ -62,13 +62,13 @@ export function EmergencyHold({ onComplete }: { onComplete: () => void }) {
       onContextMenu={(event) => event.preventDefault()}
     >
       <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" className="shrink-0">
-        <circle cx="16" cy="16" r={radius} fill="none" stroke="currentColor" strokeWidth="2" className="text-ph-faint" />
+        <circle cx="16" cy="16" r={radius} fill="none" stroke="currentColor" strokeWidth="2" className="text-ph-dim" />
         <circle
           cx="16"
           cy="16"
           r={radius}
           fill="none"
-          stroke="currentColor"
+          stroke="#8C4A11"
           strokeWidth="2"
           strokeDasharray={circumference}
           strokeDashoffset={circumference * (1 - progress)}

@@ -36,15 +36,6 @@ export function formatCountdown(ms: number) {
   return `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`
 }
 
-export function formatBigCountdown(ms: number) {
-  const total = Math.max(0, Math.ceil(ms / 1000))
-  const h = Math.floor(total / 3600)
-  if (h > 0) return formatCountdown(ms)
-  const m = Math.floor((total % 3600) / 60)
-  const s = total % 60
-  return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`
-}
-
 export function formatLength(ms: number) {
   const total = Math.max(0, Math.round(ms / 1000))
   const h = Math.floor(total / 3600)

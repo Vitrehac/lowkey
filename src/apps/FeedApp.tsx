@@ -55,7 +55,7 @@ export function FeedApp({ lowkey, onBack }: { lowkey: boolean; onBack: () => voi
         </div>
         {covered && (
           <div className={`absolute inset-0 flex flex-col justify-center px-5 ${lowkey ? 'bg-ph-bg' : 'bg-ink'}`}>
-            <p className="font-serif text-2xl leading-snug">
+            <p className={`text-2xl leading-snug ${lowkey ? 'font-pixel' : ''}`}>
               You've been scrolling for a while. Want to go back?
             </p>
             <button type="button" onClick={onBack} className={`mt-6 self-start px-4 py-2 text-sm ${tone.solid}`}>

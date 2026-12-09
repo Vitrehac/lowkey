@@ -17,9 +17,9 @@ export function PhoneApp({ lowkey, onBack }: { lowkey: boolean; onBack: () => vo
       {call ? (
         <div className="flex flex-1 flex-col items-center justify-center px-6">
           <p className={`text-sm ${tone.muted}`}>Simulated call. No phone network.</p>
-          <p className="mt-4 font-serif text-3xl">{call.number}</p>
+          <p className="mt-4 text-2xl tabular-nums">{call.number}</p>
           <p className="mt-2 text-sm">{formatCall(now - call.startedAt)}</p>
-          <button type="button" onClick={hangUp} className="mt-8 bg-warning px-4 py-2 text-sm text-paper">
+          <button type="button" onClick={hangUp} className={`mt-8 px-4 py-2 text-sm ${tone.solid}`}>
             Hang up
           </button>
         </div>

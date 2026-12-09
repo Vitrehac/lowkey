@@ -1,5 +1,7 @@
+import { Check, Minus, Square } from 'lucide-react'
 import { useState } from 'react'
 import { AI_APP_IDS, CATALOGUE, CATEGORIES } from '../apps/catalogue'
+import { AppGlyph } from '../apps/icons'
 import type { AppChoice, Category } from '../types'
 import { useLowkey } from '../store/useLowkey'
 
@@ -22,9 +24,8 @@ export function AppEditor() {
   })
 
   return (
-    <section className="mt-8">
-      <h2 className="font-serif text-2xl">Apps</h2>
-      <p className="mt-2 max-w-[40ch] text-sm leading-relaxed text-quiet">
+    <section>
+      <p className="max-w-[40ch] leading-relaxed">
         {session
           ? 'A session is running. These choices apply the next time you start.'
           : 'These choices apply the next time you start.'}
@@ -37,7 +38,7 @@ export function AppEditor() {
         className="mt-4 w-full border-b border-hairline py-1 text-sm"
       />
       <label className="mt-3 flex items-center gap-2 text-sm">
-        <span className="text-quiet">Category</span>
+        <span>Category</span>
         <select
           value={category}
           aria-label="Category"
@@ -61,16 +62,17 @@ export function AppEditor() {
         Block all AI
       </label>
       {apps.length === 0 ? (
-        <p className="mt-4 text-sm text-quiet">No apps match.</p>
+        <p className="mt-4">No apps match.</p>
       ) : (
         <ul className="mt-3">
           {apps.map((app) => (
             <li key={app.id} className="border-b border-hairline py-2">
-              <div className="flex items-baseline justify-between gap-3">
-                <span className="text-sm">{app.name}</span>
-                <span className="text-[12px] text-quiet">{app.category}</span>
+              <div className="flex items-center gap-2">
+                <AppGlyph name={app.icon} size={16} />
+                <span>{app.name}</span>
+                <span className="ml-auto">{app.category}</span>
               </div>
-              <div className="mt-1 flex gap-1" role="group" aria-label={`${app.name} access`}>
+              <div className="mt-2 flex gap-2" role="group" aria-label={`${app.name} access`}>
                 {CHOICES.map((choice) => {
                   const selected = choices[app.id] === choice.id
                   return (
@@ -79,8 +81,17 @@ export function AppEditor() {
                       type="button"
                       aria-pressed={selected}
                       onClick={() => setChoice(app.id, choice.id)}
-                      className={`px-2 py-1 text-[12px] ${selected ? 'bg-ink text-paper' : 'text-quiet'}`}
+                      className={`inline-flex items-center gap-1 transition-colors duration-150 ${selected ? 'font-medium' : 'font-normal'}`}
                     >
+                      {selected && choice.id === 'allowed' && (
+                        <Check size={16} strokeWidth={1.5} className="text-sage" aria-hidden="true" />
+                      )}
+                      {selected && choice.id === 'hidden' && (
+                        <Minus size={16} strokeWidth={1.5} aria-hidden="true" />
+                      )}
+                      {selected && choice.id === 'blocked' && (
+                        <Square size={16} strokeWidth={1.5} className="text-hairline" aria-hidden="true" />
+                      )}
                       {choice.label}
                     </button>
                   )

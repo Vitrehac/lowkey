@@ -1,23 +1,24 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Figtree", "Segoe UI", sans-serif;
-  --font-serif: "Source Serif 4", Georgia, serif;
-  --font-pixel: "Silkscreen", "Courier New", monospace;
+  --font-sans: "Schibsted Grotesk", "Avenir Next", "Segoe UI", sans-serif;
+  --font-serif: "Source Serif 4", "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  --font-pixel: "Pixelify Sans", ui-monospace, monospace;
 
-  --color-ink: #1c1916;
-  --color-paper: #e6e1d6;
-  --color-sage: #5c6b58;
-  --color-sage-deep: #3e4a3c;
-  --color-warning: #b8613a;
-  --color-hairline: #d3cdc0;
-  --color-quiet: #5e584f;
-  --color-ph-bg: #101610;
-  --color-ph: #c5d6a3;
-  --color-ph-dim: #7e9468;
-  --color-ph-faint: #3d4a36;
-  --color-graphite: #1a1a1a;
-  --color-bezel: #2a2a2a;
+  --color-ink: #302e27;
+  --color-paper: #e7e3d7;
+  --color-sage: #35563e;
+  --color-sage-deep: #35563e;
+  --color-warning: #8c4a11;
+  --color-hairline: #817d70;
+  --color-quiet: #302e27;
+  --color-ph-bg: #14180f;
+  --color-ph: #c9d7b4;
+  --color-ph-dim: #909f7a;
+  --color-ph-faint: #909f7a;
+  --color-graphite: #4a4840;
+  --color-bezel: #4a4840;
+  --color-lcd-select: #e2ecd3;
 }
 
 html,
@@ -28,20 +29,46 @@ body,
 
 body {
   margin: 0;
-  background: #e6e1d6;
-  color: #1c1916;
-  font-family: "Figtree", "Segoe UI", sans-serif;
+  background: #e7e3d7;
+  color: #302e27;
+  font-family: "Schibsted Grotesk", "Avenir Next", "Segoe UI", sans-serif;
+  font-weight: 400;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: #3e4a3c;
-  color: #e6e1d6;
+  background: #35563e;
+  color: #e7e3d7;
 }
 
 :focus-visible {
-  outline: 2px solid #b8613a;
+  outline: 2px solid #302e27;
   outline-offset: 2px;
+}
+
+.lcd-ui button:focus-visible {
+  outline: none;
+  background: #e2ecd3;
+  color: #14180f;
+}
+
+.lcd-ui input:focus-visible,
+.lcd-ui textarea:focus-visible,
+.lcd-ui select:focus-visible {
+  outline: 2px solid #e2ecd3;
+  outline-offset: 2px;
+}
+
+.lcd-ui button {
+  transition-property: background-color, color;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
+}
+
+.lcd-ui button:hover {
+  background: #e2ecd3;
+  color: #14180f;
 }
 
 button,
@@ -53,6 +80,11 @@ textarea {
   background: transparent;
 }
 
+input,
+textarea {
+  caret-color: #302e27;
+}
+
 button {
   cursor: pointer;
 }
@@ -61,7 +93,16 @@ button:disabled {
   cursor: not-allowed;
 }
 
+.handset {
+  border: 1px solid transparent;
+  box-shadow:
+    0px 0px 0px 1px oklch(0 0 0 / 0.06),
+    0px 1px 2px -1px oklch(0 0 0 / 0.06),
+    0px 2px 4px 0px oklch(0 0 0 / 0.04);
+}
+
 .scroll-quiet {
   scrollbar-width: thin;
-  scrollbar-color: #d3cdc0 transparent;
+  scrollbar-color: #817d70 transparent;
+  overscroll-behavior: contain;
 }

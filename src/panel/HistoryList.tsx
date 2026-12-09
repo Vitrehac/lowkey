@@ -7,23 +7,23 @@ export function HistoryList() {
   const countLabel = history.length === 1 ? '1 session' : `${history.length} sessions`
 
   return (
-    <section className="mt-8">
-      <h2 className="font-serif text-2xl">History</h2>
-      <p className="mt-2 text-sm">
-        {countLabel}
-        <span className="text-quiet">, {formatLength(total)} total</span>
+    <section className="mt-4">
+      <h2 className="font-serif text-base leading-normal">History</h2>
+      <p className="font-serif text-base leading-normal">
+        <span className="tabular-nums">{countLabel}</span>
+        <span>, </span>
+        <span className="tabular-nums">{formatLength(total)} total</span>
       </p>
       {history.length === 0 ? (
-        <p className="mt-3 text-sm text-quiet">No sessions yet.</p>
+        <p className="font-serif text-base leading-normal">No sessions yet.</p>
       ) : (
-        <ul className="mt-3">
+        <ul className="scroll-quiet max-h-24 overflow-y-auto">
           {history.map((item) => (
-            <li key={item.id} className="border-b border-hairline py-2 text-sm">
-              <span>{formatHistoryDate(item.date)}</span>
-              <span className="text-quiet">, {formatLength(item.lengthMs)}</span>
-              <span className="block text-quiet">
-                {item.endedBy === 'timer' ? 'Ended by timer' : 'Ended by emergency'}
-              </span>
+            <li key={item.id} className="truncate font-serif text-base leading-normal whitespace-nowrap">
+              <span className="tabular-nums">{formatHistoryDate(item.date)}</span>
+              <span>, </span>
+              <span className="tabular-nums">{formatLength(item.lengthMs)}</span>
+              <span>, {item.endedBy === 'timer' ? 'timer' : 'emergency'}</span>
             </li>
           ))}
         </ul>

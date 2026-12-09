@@ -21,7 +21,7 @@ export function NotNow({
       </button>
       <div className="flex flex-1 flex-col justify-center">
         <p className="text-sm text-ph-dim">{name}</p>
-        <p className="mt-3 font-pixel text-[22px] leading-snug">
+        <p className="mt-3 font-pixel text-base leading-[1.3]">
           Not now. Lowkey ends in {left}
         </p>
       </div>
