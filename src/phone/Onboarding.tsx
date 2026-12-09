@@ -17,26 +17,39 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
   const last = step === STEPS.length - 1
 
   return (
-    <div className="flex h-full flex-col justify-between px-5 py-6 text-paper">
-      <div>
-        <p className="font-mono text-[12px] leading-4 text-[#A7AAA2]">
-          {step + 1}/4
-        </p>
-        {screen.title ? (
-          <h1 className="mt-4 text-[32px] leading-[36px] font-medium">{screen.title}</h1>
-        ) : null}
-        <p className={`text-[22px] leading-[28px] ${screen.title ? 'mt-3' : 'mt-4'}`}>{screen.body}</p>
+    <div className="relative flex min-h-0 flex-1 flex-col">
+      <div className="ios-wallpaper pointer-events-none absolute inset-x-0 -top-11 bottom-0 opacity-90" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-x-0 -top-11 bottom-0 bg-black/45" aria-hidden="true" />
+
+      <div className="relative z-10 flex h-full flex-col justify-between px-6 pt-4 pb-10 text-white">
+        <div>
+          <p className="text-[12px] font-medium tracking-wide text-white/60">
+            {step + 1}/4
+          </p>
+          {screen.title ? (
+            <h1 className="mt-5 text-[34px] leading-[38px] font-semibold tracking-tight">
+              {screen.title}
+            </h1>
+          ) : null}
+          <p
+            className={`text-[22px] leading-[28px] font-medium text-white/95 ${
+              screen.title ? 'mt-3' : 'mt-6'
+            }`}
+          >
+            {screen.body}
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => {
+            if (last) onDone()
+            else setStep((current) => current + 1)
+          }}
+          className="self-stretch rounded-2xl bg-white px-4 py-3.5 text-[16px] leading-5 font-semibold text-[#1c1c1e]"
+        >
+          {screen.action}
+        </button>
       </div>
-      <button
-        type="button"
-        onClick={() => {
-          if (last) onDone()
-          else setStep((current) => current + 1)
-        }}
-        className="self-start bg-lcd px-4 py-3 text-[16px] leading-5 font-medium text-lcd-ink"
-      >
-        {screen.action}
-      </button>
     </div>
   )
 }

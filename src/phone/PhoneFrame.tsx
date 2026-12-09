@@ -16,11 +16,31 @@ export function PhoneFrame({
       <section
         aria-label="Phone"
         data-phone="modern"
-        className="handset phone-modern relative shrink-0 bg-ink"
-        style={{ width: 390, height: 700, borderRadius: 28 }}
+        className="handset phone-modern relative shrink-0"
+        style={{
+          width: 348,
+          height: 712,
+          borderRadius: 44,
+          padding: 10,
+          background:
+            'linear-gradient(145deg, #5a5c5e 0%, #2c2e30 18%, #1a1b1d 50%, #3a3c3e 82%, #6a6c6e 100%)',
+          boxShadow:
+            'inset 0 0 0 1px rgba(255,255,255,0.18), inset 0 0 0 2px rgba(0,0,0,0.35), 0 18px 40px rgba(0,0,0,0.28)',
+        }}
       >
-        <div className="absolute inset-[10px] overflow-hidden bg-[#141613]" style={{ borderRadius: 18 }}>
-          {children}
+        <div
+          className="relative h-full w-full overflow-hidden bg-black"
+          style={{ borderRadius: 36 }}
+        >
+          <div
+            className="iphone-notch pointer-events-none absolute top-0 left-1/2 z-30 -translate-x-1/2"
+            aria-hidden="true"
+          >
+            <span className="iphone-notch-speaker" />
+            <span className="iphone-notch-camera" />
+          </div>
+          <div className="absolute inset-0 z-10 flex flex-col">{children}</div>
+          <div className="iphone-home-indicator pointer-events-none absolute bottom-1.5 left-1/2 z-30 -translate-x-1/2" aria-hidden="true" />
         </div>
       </section>
     )

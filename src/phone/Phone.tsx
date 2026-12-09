@@ -13,9 +13,15 @@ export function Phone() {
 
   return (
     <PhoneFrame>
-      <div className="flex h-full flex-col">
-        <StatusBar now={store.now} />
-        <DayStack />
+      <div className="relative flex h-full flex-col">
+        <div className="pointer-events-none absolute inset-x-0 top-0 z-20">
+          <div className="pointer-events-auto">
+            <StatusBar now={store.now} />
+          </div>
+        </div>
+        <div className="flex min-h-0 flex-1 flex-col pt-11">
+          <DayStack />
+        </div>
       </div>
     </PhoneFrame>
   )
