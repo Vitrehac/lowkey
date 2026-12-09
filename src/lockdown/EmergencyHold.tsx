@@ -7,6 +7,14 @@ export function EmergencyHold({ onComplete }: { onComplete: () => void }) {
   const frameRef = useRef(0)
   const doneRef = useRef(false)
 
+  function begin() {
+    doneRef.current = false
+    setProgress(0)
+    startRef.current = performance.now()
+    window.cancelAnimationFrame(frameRef.current)
+    frameRef.current = window.requestAnimationFrame(frame)
+  }
+
   function stop() {
     window.cancelAnimationFrame(frameRef.current)
     startRef.current = null
@@ -32,18 +40,26 @@ export function EmergencyHold({ onComplete }: { onComplete: () => void }) {
   return (
     <button
       type="button"
-      className="mt-5 flex w-full items-center gap-3 border border-ph-faint px-3 py-3 text-left text-sm text-ph"
+      className="mt-5 flex w-full touch-none items-center gap-3 border border-ph-faint px-3 py-3 text-left text-sm text-ph"
       onPointerDown={(event) => {
         if (event.button !== 0) return
-        doneRef.current = false
-        setProgress(0)
-        startRef.current = performance.now()
-        window.cancelAnimationFrame(frameRef.current)
-        frameRef.current = window.requestAnimationFrame(frame)
+        begin()
       }}
       onPointerUp={stop}
       onPointerLeave={stop}
       onPointerCancel={stop}
+      onKeyDown={(event) => {
+        if (event.key !== ' ' && event.key !== 'Enter') return
+        if (event.repeat) return
+        event.preventDefault()
+        begin()
+      }}
+      onKeyUp={(event) => {
+        if (event.key !== ' ' && event.key !== 'Enter') return
+        stop()
+      }}
+      onBlur={stop}
+      onContextMenu={(event) => event.preventDefault()}
     >
       <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" className="shrink-0">
         <circle cx="16" cy="16" r={radius} fill="none" stroke="currentColor" strokeWidth="2" className="text-ph-faint" />

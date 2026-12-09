@@ -1,6 +1,6 @@
 export function InterventionNote({ onDone }: { onDone: () => void }) {
   return (
-    <div className="flex h-full flex-col justify-center bg-ph-bg px-5 text-ph">
+    <div className="flex min-h-0 flex-1 flex-col justify-center px-5 text-ph">
       <p className="font-pixel text-[22px] leading-snug">
         You've opened blocked apps a few times.
       </p>

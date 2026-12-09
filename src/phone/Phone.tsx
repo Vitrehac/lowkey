@@ -29,7 +29,7 @@ export function Phone() {
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={lowkey ? 'lowkey' : 'day'}
-            className="min-h-0 flex-1"
+            className="flex min-h-0 flex-1 flex-col"
             initial={reduce ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={reduce ? { opacity: 1 } : { opacity: 0 }}
@@ -112,7 +112,7 @@ function OtherApps({
   onBack: () => void
 }) {
   return (
-    <div className="flex h-full flex-col px-3 py-4 text-ph">
+    <div className="flex min-h-0 flex-1 flex-col px-3 py-4 text-ph">
       <button type="button" onClick={onBack} className="self-start px-2 text-sm text-ph-dim">
         Back
       </button>

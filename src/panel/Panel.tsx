@@ -1,6 +1,10 @@
 import { useState } from 'react'
+import { useSandbox } from '../store/sandbox'
 import { DURATION_PRESETS, formatCountdown, remainingMs } from '../store/time'
 import { useLowkey } from '../store/useLowkey'
+import { AppEditor } from './AppEditor'
+import { HistoryList } from './HistoryList'
+import { YourDay } from './YourDay'
 
 export function Panel() {
   const {
@@ -11,6 +15,7 @@ export function Panel() {
     start,
     reset,
   } = useLowkey()
+  const sandbox = useSandbox()
   const [confirming, setConfirming] = useState(false)
   const running = session !== null
 
@@ -63,15 +68,20 @@ export function Panel() {
         )}
       </div>
 
-      <div className="mt-10 border-t border-hairline pt-4">
+      <AppEditor />
+      <YourDay />
+      <HistoryList />
+
+      <div className="mt-8 border-t border-hairline pt-4">
         {confirming ? (
           <div>
-            <p className="text-sm">Clear saved sessions and app choices?</p>
+            <p className="text-sm">Clear this demo and start over?</p>
             <div className="mt-3 flex gap-3">
               <button
                 type="button"
                 onClick={() => {
                   reset()
+                  sandbox.reset()
                   setConfirming(false)
                 }}
                 className="bg-ink px-3 py-1.5 text-sm text-paper"

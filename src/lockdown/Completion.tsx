@@ -13,7 +13,7 @@ export function Completion({
       ? `You stayed lowkey for ${formatLength(completion.lengthMs)}`
       : `You ended Lowkey after ${formatLength(completion.lengthMs)}`
   return (
-    <div className="flex h-full flex-col justify-center px-6 text-paper">
+    <div className="flex min-h-0 flex-1 flex-col justify-center px-6 text-paper">
       <p className="font-serif text-[34px] leading-tight" role="status">
         {line}
       </p>

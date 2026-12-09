@@ -6,7 +6,7 @@ export function EmergencyConfirm({
   onEnd: () => void
 }) {
   return (
-    <div className="flex h-full flex-col justify-center px-5 text-ph">
+    <div className="flex min-h-0 flex-1 flex-col justify-center px-5 text-ph">
       <p className="font-pixel text-[22px] leading-snug">End Lowkey now?</p>
       <p className="mt-3 text-sm leading-relaxed text-ph-dim">
         The session stops. History records it as an emergency exit.

@@ -16,7 +16,7 @@ export function NormalHome({
   onOpen: (appId: string) => void
 }) {
   return (
-    <div className="flex h-full flex-col text-paper">
+    <div className="flex min-h-0 flex-1 flex-col text-paper">
       <div className="scroll-quiet min-h-0 flex-1 overflow-y-auto pb-5">
         <p className="px-5 pt-3 font-serif text-5xl leading-none">{formatClock(now)}</p>
         <p className="mt-2 px-5 text-sm text-hairline">{formatDay(now)}</p>

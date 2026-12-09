@@ -18,7 +18,7 @@ export function LowkeyHome({
 }) {
   const left = remainingMs(session.endAt, now)
   return (
-    <div className="flex h-full flex-col text-ph">
+    <div className="flex min-h-0 flex-1 flex-col text-ph">
       <div className="px-5 pt-4">
         <p className="font-pixel text-[28px] leading-none">{formatClock(now, true)}</p>
         <p className="mt-4 font-pixel text-[56px] leading-none">{formatBigCountdown(left)}</p>

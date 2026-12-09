@@ -15,7 +15,7 @@ export function NotNow({
   const name = appById(appId)?.name ?? 'That app'
   const left = formatCountdown(remainingMs(endAt, now))
   return (
-    <div className="flex h-full flex-col px-5 py-4 text-ph">
+    <div className="flex min-h-0 flex-1 flex-col px-5 py-4 text-ph">
       <button type="button" onClick={onBack} className="self-start text-sm text-ph-dim">
         Back
       </button>
