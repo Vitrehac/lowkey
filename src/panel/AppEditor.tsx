@@ -35,7 +35,7 @@ export function AppEditor() {
         onChange={(event) => setQuery(event.target.value)}
         aria-label="Search apps"
         placeholder="Search apps"
-        className="mt-4 w-full border-b border-hairline py-1 text-sm"
+        className="mt-4 w-full border-b border-ink py-1 text-sm"
       />
       <label className="mt-3 flex items-center gap-2 text-sm">
         <span>Category</span>
@@ -43,7 +43,7 @@ export function AppEditor() {
           value={category}
           aria-label="Category"
           onChange={(event) => setCategory(event.target.value as 'All' | Category)}
-          className="border border-hairline bg-paper px-2 py-1"
+          className="border border-ink bg-paper px-2 py-1"
         >
           <option value="All">All</option>
           {CATEGORIES.map((item) => (
@@ -66,7 +66,7 @@ export function AppEditor() {
       ) : (
         <ul className="mt-3">
           {apps.map((app) => (
-            <li key={app.id} className="border-b border-hairline py-2">
+            <li key={app.id} className="border-b border-ink py-2">
               <div className="flex items-center gap-2">
                 <AppGlyph name={app.icon} size={16} />
                 <span>{app.name}</span>
@@ -84,13 +84,13 @@ export function AppEditor() {
                       className={`inline-flex items-center gap-1 transition-colors duration-150 ${selected ? 'font-medium' : 'font-normal'}`}
                     >
                       {selected && choice.id === 'allowed' && (
-                        <Check size={16} strokeWidth={1.5} className="text-sage" aria-hidden="true" />
+                        <Check size={16} strokeWidth={1.5} aria-hidden="true" />
                       )}
                       {selected && choice.id === 'hidden' && (
                         <Minus size={16} strokeWidth={1.5} aria-hidden="true" />
                       )}
                       {selected && choice.id === 'blocked' && (
-                        <Square size={16} strokeWidth={1.5} className="text-hairline" aria-hidden="true" />
+                        <Square size={16} strokeWidth={1.5} aria-hidden="true" />
                       )}
                       {choice.label}
                     </button>

@@ -11,7 +11,7 @@ export function CalendarApp({ lowkey, onBack }: { lowkey: boolean; onBack: () =>
     <AppBody lowkey={lowkey}>
       <AppHeader title="Calendar" lowkey={lowkey} onBack={onBack} />
       <div className="scroll-quiet min-h-0 flex-1 overflow-y-auto px-4 pt-3 pb-4">
-        <p className={`text-[12px] ${tone.muted}`}>Today, example events.</p>
+        <p className={`text-[16px] leading-5 ${tone.muted}`}>Today</p>
         <ul className="mt-3">
           {events.map((event) => (
             <li key={event.id} className={`flex gap-3 border-b py-2 text-sm ${tone.line}`}>

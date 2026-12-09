@@ -45,8 +45,10 @@ type Store = {
   end: (endedBy: 'timer' | 'emergency') => void
   reset: () => void
   openApp: (appId: string) => void
+  onboardingDone: boolean
   goHome: () => void
   goOther: () => void
+  finishOnboarding: () => void
   dismissCompletion: () => void
   showEmergency: () => void
 }
@@ -192,6 +194,17 @@ export function LowkeyProvider({ children }: { children: ReactNode }) {
     setLive((prev) => ({ ...prev, screen: { name: 'other' } }))
   }, [])
 
+  const finishOnboarding = useCallback(() => {
+    setLive((prev) => {
+      if (prev.saved.onboardingDone) return { ...prev, screen: { name: 'home' } }
+      return {
+        ...prev,
+        saved: { ...prev.saved, onboardingDone: true },
+        screen: { name: 'home' },
+      }
+    })
+  }, [])
+
   const dismissCompletion = useCallback(() => {
     setLive((prev) => ({ ...prev, completion: null, screen: { name: 'home' } }))
   }, [])
@@ -212,6 +225,7 @@ export function LowkeyProvider({ children }: { children: ReactNode }) {
       session: live.saved.session,
       completion: live.completion,
       screen: live.screen,
+      onboardingDone: live.saved.onboardingDone,
       cooldownUntil,
       setChoice,
       setBlockAi,
@@ -222,6 +236,7 @@ export function LowkeyProvider({ children }: { children: ReactNode }) {
       openApp,
       goHome,
       goOther,
+      finishOnboarding,
       dismissCompletion,
       showEmergency,
     }),
@@ -238,6 +253,7 @@ export function LowkeyProvider({ children }: { children: ReactNode }) {
       openApp,
       goHome,
       goOther,
+      finishOnboarding,
       dismissCompletion,
       showEmergency,
     ],

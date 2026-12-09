@@ -12,7 +12,7 @@ export function YourDay() {
         {EXAMPLE.map((row) => (
           <li key={row.name} className="flex justify-between gap-4 py-1">
             <span>{row.name}</span>
-            <span className="tabular-nums">{row.length}</span>
+            <span className="font-mono tabular-nums">{row.length}</span>
           </li>
         ))}
       </ul>

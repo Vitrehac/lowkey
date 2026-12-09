@@ -2,11 +2,11 @@
 
 ## Name
 
-Lowkey. In the interface the word is Lowkey, sentence case. The mark in `brand/logo.svg` and `brand/favicon.svg` is a low, wide L in charcoal (`#302E27`) on a transparent field. Use the mark on its own, at least 16px tall. Set the word beside it in Schibsted Grotesk. Do not redraw the letters as artwork, and do not put the mark on a colored tile.
+lowkey. The wordmark is the lowercase word in Nokia Cellphone FC, ink `#263322` on lcd green `#C7D3A0`. Do not use the wide L mark.
 
 ## Positioning
 
-Lowkey is for someone who wants a smartphone to act like a basic phone for a stretch they choose, unlike Brick's hardware lock, Opal's focus scores, or Screen Time limits that leave the rest of the phone in place.
+Lowkey turns a smartphone into a basic phone for a length you pick. Calls, messages, and maps stay. Social apps and AI assistants wait.
 
 ## Tagline
 
@@ -20,10 +20,20 @@ A basic phone, for a set time.
 
 ## Voice
 
-Dry, plain, and specific. Say what the phone will do, and for how long. One sentence is usually enough.
+Dry, plain, and specific. One sentence is usually enough.
 
 Words to use: session, timer, calls, messages, maps, off, hold, blocked, end.
 
 Words to avoid: focus, mindful, wellness, detox, journey, unlock, streak, productivity, zen, seamless, hustle.
 
-The Start button reads "Start Lowkey". An empty history reads "No sessions yet." The blocked-app screen reads "Not now. Lowkey ends in 1:42:10." The emergency confirm reads "Hold for 5 seconds to end the session." The completion screen reads "Session over. Apps are available again." The simulation label reads "PC simulation of the Lowkey Android app."
+The Start button reads "Start Lowkey". Time remaining on the panel reads "Back in 24 min." An empty history reads "No sessions yet." A blocked app reads "Not now." and "{Name} can wait. Your friends are here." The emergency line reads "Hold for 5 seconds to end the session." The simulation label reads "PC simulation of the Lowkey Android app."
+
+## Color
+
+Panel: off-white `#F2F0E9`, charcoal `#1D1F1C`, lcd green `#C7D3A0` for the wordmark and Start. Orange `#E8622C` only for the emergency hold and warnings.
+
+LCD, and only the LCD: ground `#C7D3A0`, ink `#263322`, mid `#647455`.
+
+## Type
+
+Nokia Cellphone FC on the LCD and the wordmark, at 16, 24, or 32px, with smoothing off. Space Grotesk for the panel and the modern phone. IBM Plex Mono for numbers. The font file and the author's freeware note live in `public/fonts/`.

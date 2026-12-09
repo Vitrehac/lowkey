@@ -6,16 +6,16 @@ export function EmergencyConfirm({
   onEnd: () => void
 }) {
   return (
-    <div className="flex min-h-0 flex-1 flex-col justify-center px-5 text-ph">
-      <p className="font-pixel text-2xl leading-[1.1]">End Lowkey now?</p>
-      <p className="mt-3 text-sm leading-relaxed text-ph-dim">
-        The session stops. History records it as an emergency exit.
-      </p>
-      <div className="mt-8 flex flex-col items-start gap-3">
-        <button type="button" onClick={onKeep} className="border border-ph px-4 py-2 text-sm">
+    <div className="flex h-full min-h-0 flex-col">
+      <div className="flex flex-1 flex-col justify-center px-3">
+        <p className="text-[24px] leading-[28px]">End Lowkey now?</p>
+        <p className="mt-3 text-[16px] leading-[20px] text-lcd-mid">The session stops. History records an emergency exit.</p>
+      </div>
+      <div className="grid grid-cols-2 border-t border-lcd-ink">
+        <button type="button" onClick={onKeep} className="px-2 py-1 text-left text-[16px] leading-[20px]">
           Keep going
         </button>
-        <button type="button" onClick={onEnd} className="bg-lcd-select px-4 py-2 text-sm text-ph-bg">
+        <button type="button" onClick={onEnd} className="px-2 py-1 text-right text-[16px] leading-[20px]">
           End Lowkey
         </button>
       </div>

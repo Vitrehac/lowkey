@@ -1,28 +1,26 @@
 @import "tailwindcss";
 
-@theme {
-  --font-sans: "Schibsted Grotesk", "Avenir Next", "Segoe UI", sans-serif;
-  --font-serif: "Source Serif 4", "Iowan Old Style", "Palatino Linotype", Palatino, serif;
-  --font-pixel: "Pixelify Sans", ui-monospace, monospace;
+@font-face {
+  font-family: "Nokia Cellphone FC";
+  src: url("/fonts/nokiafc22.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
 
-  --color-ink: #302e27;
-  --color-paper: #e7e3d7;
-  --color-sage: #35563e;
-  --color-sage-deep: #35563e;
-  --color-warning: #8c4a11;
-  --color-hairline: #817d70;
-  --color-quiet: #302e27;
-  --color-ph-bg: #14180f;
-  --color-ph: #c9d7b4;
-  --color-ph-dim: #909f7a;
-  --color-ph-faint: #909f7a;
-  --color-graphite: #4a4840;
-  --color-bezel: #4a4840;
-  --color-lcd-select: #e2ecd3;
-  --color-home: #121417;
-  --color-home-text: #e7e3d7;
-  --color-home-muted: #a39e92;
-  --color-home-card: #1e2126;
+@theme {
+  --font-sans: "Space Grotesk", "Avenir Next", "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-pixel: "Nokia Cellphone FC", "Silkscreen", ui-monospace, monospace;
+
+  --color-paper: #f2f0e9;
+  --color-ink: #1d1f1c;
+  --color-lcd: #c7d3a0;
+  --color-lcd-ink: #263322;
+  --color-lcd-mid: #647455;
+  --color-warning: #e8622c;
+  --color-plastic: #2a2c28;
+  --color-key: #3a3d38;
 }
 
 html,
@@ -33,51 +31,22 @@ body,
 
 body {
   margin: 0;
-  background: #e7e3d7;
-  color: #302e27;
-  font-family: "Schibsted Grotesk", "Avenir Next", "Segoe UI", sans-serif;
+  background: #f2f0e9;
+  color: #1d1f1c;
+  font-family: "Space Grotesk", "Avenir Next", "Segoe UI", sans-serif;
   font-weight: 400;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: #35563e;
-  color: #e7e3d7;
+  background: #c7d3a0;
+  color: #263322;
 }
 
 :focus-visible {
-  outline: 2px solid #302e27;
+  outline: 2px solid #1d1f1c;
   outline-offset: 2px;
-}
-
-.lcd-ui button:focus-visible {
-  outline: none;
-  background: #e2ecd3;
-  color: #14180f;
-}
-
-.home-ui input,
-.home-ui textarea {
-  caret-color: #e7e3d7;
-}
-
-.lcd-ui input:focus-visible,
-.lcd-ui textarea:focus-visible,
-.lcd-ui select:focus-visible {
-  outline: 2px solid #e2ecd3;
-  outline-offset: 2px;
-}
-
-.lcd-ui button {
-  transition-property: background-color, color;
-  transition-duration: 150ms;
-  transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
-}
-
-.lcd-ui button:hover {
-  background: #e2ecd3;
-  color: #14180f;
 }
 
 button,
@@ -89,11 +58,6 @@ textarea {
   background: transparent;
 }
 
-input,
-textarea {
-  caret-color: #302e27;
-}
-
 button {
   cursor: pointer;
 }
@@ -103,15 +67,115 @@ button:disabled {
 }
 
 .handset {
-  border: 1px solid transparent;
-  box-shadow:
-    0px 0px 0px 1px oklch(0 0 0 / 0.06),
-    0px 1px 2px -1px oklch(0 0 0 / 0.06),
-    0px 2px 4px 0px oklch(0 0 0 / 0.04);
+  border: 1px solid #1d1f1c;
 }
 
 .scroll-quiet {
   scrollbar-width: thin;
-  scrollbar-color: #817d70 transparent;
+  scrollbar-color: #1d1f1c transparent;
   overscroll-behavior: contain;
+}
+
+.lcd {
+  background: #c7d3a0;
+  color: #263322;
+  font-family: "Nokia Cellphone FC", "Silkscreen", ui-monospace, monospace;
+  font-size: 16px;
+  line-height: 20px;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: unset;
+  font-smooth: never;
+  font-synthesis: none;
+  text-rendering: optimizeSpeed;
+  image-rendering: pixelated;
+}
+
+.lcd button:focus-visible,
+.lcd input:focus-visible,
+.lcd textarea:focus-visible {
+  outline: 1px solid #263322;
+  outline-offset: 2px;
+}
+
+.lcd-grid {
+  background-image:
+    repeating-linear-gradient(to right, rgba(38, 51, 34, 0.08) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(to bottom, rgba(38, 51, 34, 0.08) 0 1px, transparent 1px 3px);
+}
+
+.lcd-glow {
+  box-shadow: inset 0 0 22px rgba(38, 51, 34, 0.2);
+}
+
+.lcd-boot {
+  animation: lcd-boot 1.2s steps(6, end) forwards;
+}
+
+.lcd-boot-word {
+  animation: lcd-word 1.2s steps(2, end) forwards;
+}
+
+.lcd-scan {
+  animation: lcd-scan 0.7s steps(10, end) 0.4s both;
+}
+
+@keyframes lcd-boot {
+  0%,
+  16% {
+    background: #10110e;
+  }
+  22% {
+    background: #c7d3a0;
+  }
+  32% {
+    background: #10110e;
+  }
+  40% {
+    background: #c7d3a0;
+  }
+  48% {
+    background: #10110e;
+  }
+  58%,
+  100% {
+    background: #c7d3a0;
+  }
+}
+
+@keyframes lcd-word {
+  0%,
+  55% {
+    opacity: 0;
+  }
+  70%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes lcd-scan {
+  from {
+    top: 0;
+  }
+  to {
+    top: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lcd-boot,
+  .lcd-boot-word,
+  .lcd-scan {
+    animation: none;
+  }
+}
+
+.phone-modern input,
+.phone-modern textarea {
+  caret-color: #f2f0e9;
+}
+
+.lcd input,
+.lcd textarea {
+  caret-color: #263322;
 }

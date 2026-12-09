@@ -8,21 +8,21 @@ export function HistoryList() {
 
   return (
     <section className="mt-4">
-      <h2 className="font-serif text-base leading-normal">History</h2>
-      <p className="font-serif text-base leading-normal">
-        <span className="tabular-nums">{countLabel}</span>
+      <h2 className="text-base leading-normal">History</h2>
+      <p className="text-base leading-normal">
+        <span className="font-mono tabular-nums">{countLabel}</span>
         <span>, </span>
-        <span className="tabular-nums">{formatLength(total)} total</span>
+        <span className="font-mono tabular-nums">{formatLength(total)} total</span>
       </p>
       {history.length === 0 ? (
-        <p className="font-serif text-base leading-normal">No sessions yet.</p>
+        <p className="text-base leading-normal">No sessions yet.</p>
       ) : (
         <ul className="scroll-quiet max-h-24 overflow-y-auto">
           {history.map((item) => (
-            <li key={item.id} className="truncate font-serif text-base leading-normal whitespace-nowrap">
-              <span className="tabular-nums">{formatHistoryDate(item.date)}</span>
+            <li key={item.id} className="truncate text-base leading-normal whitespace-nowrap">
+              <span className="font-mono tabular-nums">{formatHistoryDate(item.date)}</span>
               <span>, </span>
-              <span className="tabular-nums">{formatLength(item.lengthMs)}</span>
+              <span className="font-mono tabular-nums">{formatLength(item.lengthMs)}</span>
               <span>, {item.endedBy === 'timer' ? 'timer' : 'emergency'}</span>
             </li>
           ))}

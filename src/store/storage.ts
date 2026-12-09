@@ -17,6 +17,7 @@ export function defaultState(): SavedState {
     durationMs: DEFAULT_DURATION_MS,
     history: [],
     session: null,
+    onboardingDone: false,
   }
 }
 
@@ -70,6 +71,7 @@ export function isSavedState(value: unknown): value is SavedState {
   if (typeof state.durationMs !== 'number' || !PRESET_MS.has(state.durationMs)) return false
   if (!Array.isArray(state.history) || !state.history.every(isHistoryItem)) return false
   if (state.session !== null && !isSession(state.session)) return false
+  if (typeof state.onboardingDone !== 'boolean') return false
   return true
 }
 

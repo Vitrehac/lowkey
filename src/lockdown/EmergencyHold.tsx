@@ -34,13 +34,13 @@ export function EmergencyHold({ onComplete }: { onComplete: () => void }) {
     frameRef.current = window.requestAnimationFrame(frame)
   }
 
-  const radius = 11
+  const radius = 9
   const circumference = 2 * Math.PI * radius
 
   return (
     <button
       type="button"
-      className="flex w-full touch-none items-center gap-3 border border-ph-faint px-3 py-3 text-left text-sm text-ph"
+      className="flex w-full touch-none items-center gap-2 border border-ink bg-[#232522] px-2 py-1.5 text-left text-[13px] leading-4 text-paper"
       onPointerDown={(event) => {
         if (event.button !== 0) return
         begin()
@@ -61,24 +61,23 @@ export function EmergencyHold({ onComplete }: { onComplete: () => void }) {
       onBlur={stop}
       onContextMenu={(event) => event.preventDefault()}
     >
-      <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" className="shrink-0">
-        <circle cx="16" cy="16" r={radius} fill="none" stroke="currentColor" strokeWidth="2" className="text-ph-dim" />
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" className="shrink-0">
+        <circle cx="12" cy="12" r={radius} fill="none" stroke="#8A8D86" strokeWidth="2" />
         <circle
-          cx="16"
-          cy="16"
+          cx="12"
+          cy="12"
           r={radius}
           fill="none"
-          stroke="#8C4A11"
+          stroke="#E8622C"
           strokeWidth="2"
           strokeDasharray={circumference}
           strokeDashoffset={circumference * (1 - progress)}
-          transform="rotate(-90 16 16)"
-          className="text-ph"
+          transform="rotate(-90 12 12)"
         />
       </svg>
       <span>
         <span className="block">Emergency exit</span>
-        <span className="block text-ph-dim">Press and hold</span>
+        <span className="block text-[#A7AAA2]">Hold 5 seconds</span>
       </span>
     </button>
   )

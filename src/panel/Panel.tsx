@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useSandbox } from '../store/sandbox'
-import { DURATION_PRESETS, formatCountdown, formatLength, remainingMs } from '../store/time'
+import { DURATION_PRESETS, formatLength, remainingMs } from '../store/time'
 import { useLowkey } from '../store/useLowkey'
 import type { HistoryItem } from '../types'
 import { AppEditor } from './AppEditor'
@@ -15,13 +15,12 @@ export function Panel() {
 
   return (
     <aside className="flex h-[700px] w-full max-w-[26.25rem] flex-col px-6 text-sm">
-      <div className="flex items-center gap-2">
-        <Mark />
-        <p className="font-medium">Lowkey</p>
+      <div className="flex items-center">
+        <p className="bg-lcd px-2 py-1 font-pixel text-[16px] leading-[20px] text-lcd-ink">lowkey</p>
       </div>
 
-      <h2 className="mt-4 font-serif text-2xl leading-[1.2] font-semibold tracking-[-0.01em] text-balance">
-        Today, <span className="tabular-nums">{todayLabel(history, now)}</span>
+      <h2 className="mt-4 text-[24px] leading-[30px] font-medium text-balance">
+        Today, <span className="font-mono tabular-nums">{todayLabel(history, now)}</span>
       </h2>
 
       <YourDay />
@@ -40,7 +39,7 @@ export function Panel() {
                 type="button"
                 aria-pressed={selected}
                 onClick={() => setDuration(preset.ms)}
-                className={`rounded-[4px] border px-3 py-1.5 tabular-nums transition-colors duration-150 ${selected ? 'border-ink' : 'border-hairline'}`}
+                className={`border px-3 py-1.5 font-mono tabular-nums ${selected ? 'border-ink bg-lcd text-lcd-ink' : 'border-ink'}`}
               >
                 {preset.label}
               </button>
@@ -49,7 +48,7 @@ export function Panel() {
         </div>
         {running && (
           <p className="mt-2 max-w-[38ch] leading-relaxed">
-            This session keeps its original end time. A new duration applies the next time you start.
+            This session keeps its end time. A new length applies the next time you start.
           </p>
         )}
         <div className="mt-4 flex items-center gap-4">
@@ -57,12 +56,15 @@ export function Panel() {
             type="button"
             onClick={start}
             disabled={running}
-            className="rounded-[4px] bg-sage px-4 py-2 font-medium text-paper transition-transform duration-150 ease-out active:enabled:scale-[0.96] disabled:opacity-40"
+            className="border border-ink bg-lcd px-4 py-2 font-medium text-lcd-ink disabled:opacity-40"
           >
             Start Lowkey
           </button>
           {running && session && (
-            <p className="tabular-nums">{formatCountdown(remainingMs(session.endAt, now))}</p>
+            <p>
+              {'Back in '}
+              <span className="font-mono tabular-nums">{formatLength(remainingMs(session.endAt, now))}</span>.
+            </p>
           )}
         </div>
         {running && <p className="mt-2 text-warning">Hold for 5 seconds to end the session.</p>}
@@ -79,7 +81,7 @@ export function Panel() {
                     sandbox.reset()
                     setConfirming(false)
                   }}
-                  className="rounded-[4px] bg-ink px-3 py-1.5 text-paper"
+                  className="border border-ink bg-ink px-3 py-1.5 text-paper"
                 >
                   Clear demo
                 </button>
@@ -112,12 +114,4 @@ function todayLabel(history: HistoryItem[], now: number) {
   }, 0)
   if (ms <= 0) return '0 min'
   return formatLength(ms)
-}
-
-function Mark() {
-  return (
-    <svg viewBox="0 0 256 256" width="20" height="20" aria-hidden="true" className="shrink-0">
-      <path fill="currentColor" d="M36 62H86V144H220V194H36Z" />
-    </svg>
-  )
 }

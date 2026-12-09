@@ -26,7 +26,7 @@ export function AssistantApp({
         onBack={chat ? () => setOpen(null) : onBack}
       />
       <div className="scroll-quiet min-h-0 flex-1 overflow-y-auto px-4 pt-3 pb-4">
-        <p className={`text-[12px] ${tone.muted}`}>Example chats. No model is running.</p>
+        <p className={`text-[16px] leading-5 ${tone.muted}`}>No model is running.</p>
         {chat ? (
           <ul className="mt-4 space-y-3">
             {chat.lines.map((line) => (

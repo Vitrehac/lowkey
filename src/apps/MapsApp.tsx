@@ -15,7 +15,7 @@ export function MapsApp({ lowkey, onBack }: { lowkey: boolean; onBack: () => voi
     <AppBody lowkey={lowkey}>
       <AppHeader title="Maps" lowkey={lowkey} onBack={onBack} />
       <div className="scroll-quiet min-h-0 flex-1 overflow-y-auto px-4 pt-3 pb-4">
-        <p className={`text-[12px] ${tone.muted}`}>Example places. Not live GPS.</p>
+        <p className={`text-[16px] leading-5 ${tone.muted}`}>Not live GPS.</p>
         <input
           value={query}
           onChange={(event) => setQuery(event.target.value)}

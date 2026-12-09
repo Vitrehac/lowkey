@@ -40,8 +40,8 @@ export function MusicApp({ lowkey, onBack }: { lowkey: boolean; onBack: () => vo
       <div className="px-4 pt-4">
         <p className="text-2xl">{track.title}</p>
         <p className={`mt-1 text-sm ${tone.muted}`}>{track.artist}</p>
-        <div className={`mt-4 h-1 ${lowkey ? 'bg-ph-faint' : 'bg-sage-deep'}`}>
-          <div className={`h-full ${lowkey ? 'bg-ph' : 'bg-paper'}`} style={{ width: `${ratio * 100}%` }} />
+        <div className={`mt-4 h-1 ${lowkey ? 'bg-lcd-mid' : 'bg-white/20'}`}>
+          <div className={`h-full ${lowkey ? 'bg-lcd-ink' : 'bg-paper'}`} style={{ width: `${ratio * 100}%` }} />
         </div>
         <p className={`mt-2 text-sm ${tone.muted}`}>
           {formatTrack(clamped)} / {formatTrack(track.durationMs)}

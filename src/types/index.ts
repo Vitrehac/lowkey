@@ -22,6 +22,7 @@ export type SavedState = {
   durationMs: number
   history: HistoryItem[]
   session: Session | null
+  onboardingDone: boolean
 }
 
 export type Completion = {
