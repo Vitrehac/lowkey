@@ -1,6 +1,8 @@
 # Lowkey
 
-Laptop demo of a phone running Lowkey. The handset is a simulation. It does not block apps on this computer, and it does not block a real phone.
+Hackathon demo of a digital wellbeing app. Lowkey turns a smartphone into a simple phone for a set time: calls, messages, and maps stay, and social apps and AI assistants wait.
+
+This repository is the PC simulation. The handset does not block apps on this computer, and it does not block a real phone.
 
 ## Setup
 
