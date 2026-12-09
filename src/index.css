@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Figtree", "Segoe UI", sans-serif;
+  --font-serif: "Source Serif 4", Georgia, serif;
+  --font-pixel: "Silkscreen", "Courier New", monospace;
+
+  --color-ink: #1c1916;
+  --color-paper: #e6e1d6;
+  --color-sage: #5c6b58;
+  --color-sage-deep: #3e4a3c;
+  --color-warning: #b8613a;
+  --color-hairline: #d3cdc0;
+  --color-quiet: #5e584f;
+  --color-ph-bg: #101610;
+  --color-ph: #c5d6a3;
+  --color-ph-dim: #7e9468;
+  --color-ph-faint: #3d4a36;
+  --color-graphite: #1a1a1a;
+  --color-bezel: #2a2a2a;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #e6e1d6;
+  color: #1c1916;
+  font-family: "Figtree", "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #3e4a3c;
+  color: #e6e1d6;
+}
+
+:focus-visible {
+  outline: 2px solid #b8613a;
+  outline-offset: 2px;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+.scroll-quiet {
+  scrollbar-width: thin;
+  scrollbar-color: #d3cdc0 transparent;
+}
