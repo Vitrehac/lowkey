@@ -42,8 +42,8 @@ export function NokiaPhone() {
   const reduce = useReducedMotion()
   const [nav, setNav] = useState<Nav>({ kind: 'home' })
   const [digits, setDigits] = useState('')
-  const [booting, setBooting] = useState(false)
-  const mountedWith = useRef(session?.id ?? null)
+  // Boot on first paint: NokiaPhone only mounts when a session exists.
+  const [booting, setBooting] = useState(() => !reduce)
   const origin = useRef<'home' | 'menu' | 'blocked'>('home')
   const menuIndex = useRef(0)
   const blockedIndex = useRef(0)
@@ -57,13 +57,14 @@ export function NokiaPhone() {
   })
 
   useEffect(() => {
-    const id = session?.id
-    if (!id) return
-    if (id === mountedWith.current) return
-    mountedWith.current = id
+    if (!session?.id) return
     setNav({ kind: 'home' })
     setDigits('')
-    if (reduce) return
+    if (reduce) {
+      setBooting(false)
+      return
+    }
+    // Restart the timer on Strict Mode remount so boot cannot stick forever.
     setBooting(true)
     const timer = window.setTimeout(() => setBooting(false), 1200)
     return () => window.clearTimeout(timer)
